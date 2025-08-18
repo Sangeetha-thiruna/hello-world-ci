@@ -11,8 +11,11 @@ pipeline {
         stage('Setup Python') {
             steps {
                 echo 'Setting up Python environment...'
-                bat 'python -m venv venv'
-                bat 'call venv\\Scripts\\activate && pip install -r requirements.txt'
+                bat """
+                python -m venv venv
+                call venv\\Scripts\\activate.bat
+                pip install -r requirements.txt
+                """
             }
         }
 
@@ -26,7 +29,10 @@ pipeline {
         stage('Test') {
             steps {
                 echo 'Running tests...'
-                bat 'call venv\\Scripts\\activate && python -m unittest discover'
+                bat """
+                call venv\\Scripts\\activate.bat
+                python -m unittest discover
+                """
             }
         }
 
